@@ -24,6 +24,7 @@ class ConfigurationTest extends TestCase
 
         self::assertSame([
             'enabled' => true,
+            'admin_route_prefix' => null,
             'labels' => [
                 'edit' => 'Edit',
                 'add' => 'Add new',
