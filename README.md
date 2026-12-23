@@ -1,6 +1,6 @@
 # AdminBarBundle
 
-[![CI](https://github.com/melazhari/sulu-admin-bar-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/melazhari/sulu-admin-bar-bundle/actions/workflows/ci.yml)
+[![CI](https://github.com/Melazhari1/sulu-admin-bar-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/Melazhari1/sulu-admin-bar-bundle/actions/workflows/ci.yml)
 [![Latest Version](https://img.shields.io/packagist/v/melazhari/sulu-admin-bar-bundle.svg)](https://packagist.org/packages/melazhari/sulu-admin-bar-bundle)
 [![License](https://img.shields.io/packagist/l/melazhari/sulu-admin-bar-bundle.svg)](LICENSE)
 

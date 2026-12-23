@@ -16,10 +16,10 @@
             "email": "elazharimohamedp@gmail.com"
         }
     ],
-    "homepage": "https://github.com/melazhari/sulu-admin-bar-bundle",
+    "homepage": "https://github.com/Melazhari1/sulu-admin-bar-bundle",
     "support": {
-        "issues": "https://github.com/melazhari/sulu-admin-bar-bundle/issues",
-        "source": "https://github.com/melazhari/sulu-admin-bar-bundle"
+        "issues": "https://github.com/Melazhari1/sulu-admin-bar-bundle/issues",
+        "source": "https://github.com/Melazhari1/sulu-admin-bar-bundle"
     },
     "require": {
         "php": "^7.2 || ^8.0",
