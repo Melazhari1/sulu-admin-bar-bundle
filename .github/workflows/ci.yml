@@ -13,14 +13,16 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - php: '7.2'
-                      dependencies: highest
-                    - php: '7.4'
-                      dependencies: highest
-                    - php: '8.1'
-                      dependencies: highest
-                    - php: '8.3'
-                      dependencies: highest
+                    - { php: '7.2', dependencies: highest, legacy: true }
+                    - { php: '7.4', dependencies: highest, legacy: true }
+                    - { php: '8.1', dependencies: highest, legacy: true }
+                    - { php: '8.3', dependencies: highest, legacy: false }
+                    - { php: '8.4', dependencies: highest, legacy: false }
+
+        env:
+            # Sulu versions for these PHP releases have known advisories, so
+            # Composer refuses to install them. Only lifted to test against them.
+            COMPOSER_NO_SECURITY_BLOCKING: "${{ matrix.legacy && '1' || '0' }}"
 
         steps:
             - uses: actions/checkout@v4
@@ -29,6 +31,11 @@ jobs:
               with:
                   php-version: '${{ matrix.php }}'
                   coverage: none
+
+            # Sulu 2 leaves the choice of the PHPCR transport to the project.
+            - name: Add a Jackalope transport
+              if: matrix.legacy
+              run: composer require --dev --no-update jackalope/jackalope-doctrine-dbal
 
             - name: Install dependencies
               uses: ramsey/composer-install@v3
