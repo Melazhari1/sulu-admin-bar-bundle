@@ -68,6 +68,7 @@ class AdminBarControllerTest extends TestCase
 
         self::assertSame(200, $response->getStatusCode());
         self::assertTrue($data['authenticated']);
+        self::assertSame('fr', $data['locale']);
         self::assertSame('John Doe', $data['user']['name']);
         self::assertSame('/admin', $data['urls']['admin']);
         self::assertSame('/admin/logout', $data['urls']['logout']);

@@ -62,7 +62,7 @@ class AdminBarExtension extends AbstractExtension
     private $entities;
 
     /**
-     * Toolbar link labels: ['edit' => ..., 'add' => ..., 'logout' => ...].
+     * Toolbar labels: ['edit' => ..., 'add' => ..., 'logout' => ..., ...].
      *
      * @var array<string, string>
      */

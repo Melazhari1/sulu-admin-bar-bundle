@@ -9,11 +9,7 @@ Sulu admin see a slim toolbar on top of the website with direct links to edit
 the content they are looking at. Anonymous visitors see nothing — and the
 page HTML stays fully HTTP cacheable.
 
-```
-┌────────────────────────────────────────────────────────────────────┐
-│ [SULULOGO]                      John Doe | Edit | Add new | Logout │
-└────────────────────────────────────────────────────────────────────┘
-```
+![The admin bar on a website page, with the Add new and Edit actions](https://raw.githubusercontent.com/Melazhari1/sulu-admin-bar-bundle/master/docs/images/desktop.png)
 
 ## Features
 
@@ -25,8 +21,22 @@ page HTML stays fully HTTP cacheable.
 - **Cache-safe**: no user-specific markup in the page HTML.
 - **Silent for visitors**: anonymous visitors trigger no extra request at
   all (session marker cookie).
+- **Made for daily use**: shows the page title and language you are editing,
+  works on phones and with the keyboard, supports right-to-left sites, and
+  can be hidden with one click (remembered per browser).
+- **Isolated styles**: the CSS of your website does not leak into the bar.
 - **Sulu 2 and Sulu 3** compatible, PHP >= 7.2.
 - **One-command installer.**
+
+## Screenshots
+
+| User menu | Hidden: only a small tab stays |
+| --- | --- |
+| ![User menu with the Open admin and Logout links](https://raw.githubusercontent.com/Melazhari1/sulu-admin-bar-bundle/master/docs/images/menu.png) | ![The website with the bar hidden behind a small tab](https://raw.githubusercontent.com/Melazhari1/sulu-admin-bar-bundle/master/docs/images/hidden.png) |
+
+<img src="https://raw.githubusercontent.com/Melazhari1/sulu-admin-bar-bundle/master/docs/images/mobile.png" alt="The admin bar on a phone" width="320">
+
+The page behind the bar is demo content.
 
 ## Installation
 
@@ -170,10 +180,11 @@ session or leak the bar into cached responses. This bundle avoids both:
 | Element | Behaviour |
 | --- | --- |
 | Sulu logo | Links to the Sulu admin. |
-| User name | Full name of the logged-in Sulu user (falls back to the username). |
+| Language and title | The content language the edit link opens, and the title of the current page. |
 | Edit | Opens the current page or entity in its Sulu admin edit form. |
 | Add new | Opens the creation form for the current content type; outside of any content context it opens the page list of the webspace. |
-| Logout | Calls the Sulu admin logout route. |
+| User menu | Full name of the logged-in Sulu user (falls back to the username), with links to the Sulu admin and the Sulu admin logout route. |
+| Hide / show | Collapses the bar into a small tab in the corner. The choice is stored in the browser (`localStorage`). |
 
 Permissions are checked server-side with Sulu's `SecurityChecker` — against
 the `sulu.webspaces.<webspace>` security context for pages and against the
@@ -197,11 +208,14 @@ admin_bar:
     # e.g. with a renamed admin firewall.
     #admin_route_prefix: /admin
 
-    # Texts of the toolbar links — override them to localize the bar.
+    # Texts of the toolbar — override them to localize the bar.
     labels:
         edit: Edit
         add: Add new
         logout: Logout
+        admin: Open admin
+        hide: Hide admin bar
+        show: Show admin bar
 
     # Optional per-entity extras — see "Custom entities" below.
     entities:
@@ -209,6 +223,18 @@ admin_bar:
             resource_key: formations                      # Sulu resource key
             security_context: sulu.formations.formation   # optional extra gate
             routes: [formation_detail]                    # optional route names
+```
+
+### Websites with a fixed header
+
+The bar moves the page down, but a `position: fixed` or `sticky` header of
+your theme stays at the top of the window. Offset it with the custom property
+the bar sets (it is `0px` while the bar is hidden, and unset for visitors):
+
+```css
+.site-header {
+    top: var(--sulu-admin-bar-height, 0px);
+}
 ```
 
 ## Custom entities

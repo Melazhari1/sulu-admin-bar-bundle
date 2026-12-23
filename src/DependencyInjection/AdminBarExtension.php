@@ -49,7 +49,7 @@ class AdminBarExtension extends Extension implements PrependExtensionInterface
     public function load(array $configs, ContainerBuilder $container): void
     {
         $configuration = new Configuration();
-        /** @var array{enabled: bool, admin_route_prefix: ?string, labels: array{edit: string, add: string, logout: string}, entities: array<string, array{resource_key: string, security_context: string}>} $config */
+        /** @var array{enabled: bool, admin_route_prefix: ?string, labels: array{edit: string, add: string, logout: string, admin: string, hide: string, show: string}, entities: array<string, array{resource_key: string, security_context: string}>} $config */
         $config = $this->processConfiguration($configuration, $configs);
 
         $container->setParameter('admin_bar.enabled', $config['enabled']);

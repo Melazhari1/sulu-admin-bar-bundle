@@ -34,6 +34,9 @@ class AdminBarExtensionTest extends TestCase
             'edit' => 'Edit',
             'add' => 'Add new',
             'logout' => 'Logout',
+            'admin' => 'Open admin',
+            'hide' => 'Hide admin bar',
+            'show' => 'Show admin bar',
         ], $container->getParameter('admin_bar.labels'));
         self::assertSame([
             'formation' => [

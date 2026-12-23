@@ -1,14 +1,33 @@
 /*
  * Sulu Admin Bar – frontend toolbar.
  * Only loaded when a Sulu admin session exists.
+ *
+ * Themes with their own fixed or sticky header can offset it with
+ * "top: var(--sulu-admin-bar-height, 0px)".
  */
 
 html.sulu-admin-bar-active {
-    margin-top: 32px !important;
-    scroll-padding-top: 32px;
+    --sulu-admin-bar-height: 40px;
+    margin-top: var(--sulu-admin-bar-height) !important;
+    scroll-padding-top: var(--sulu-admin-bar-height);
+}
+
+html.sulu-admin-bar-active.sulu-admin-bar-collapsed {
+    --sulu-admin-bar-height: 0px;
 }
 
 #sulu-admin-bar {
+    --sab-background: #15191d;
+    --sab-surface: #1f252a;
+    --sab-hover: #2b333a;
+    --sab-border: #39434b;
+    --sab-text: #f4f6f7;
+    --sab-muted: #b3bdc5;
+    --sab-accent: #52b6ca;
+    --sab-accent-hover: #78cad9;
+    --sab-on-accent: #0b1d22;
+    --sab-danger: #ff9a9e;
+
     position: fixed;
     top: 0;
     left: 0;
@@ -17,68 +36,313 @@ html.sulu-admin-bar-active {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    height: 32px;
-    background: #000;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    font-size: 13px;
-    line-height: 32px;
+    gap: 16px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    background: var(--sab-background);
+    color: var(--sab-text);
+    font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
     -webkit-font-smoothing: antialiased;
 }
 
-#sulu-admin-bar *,
+/* Keep the styles of the website (buttons, links, lists, …) out of the bar. */
+#sulu-admin-bar *:not(svg):not(path) {
+    all: unset;
+    box-sizing: border-box;
+}
+
 #sulu-admin-bar *::before,
 #sulu-admin-bar *::after {
-    box-sizing: inherit;
+    content: none;
+}
+
+#sulu-admin-bar svg {
+    display: block;
+    flex: none;
+    width: 16px;
+    min-width: 0;
+    max-width: none;
+    height: 16px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+}
+
+#sulu-admin-bar .sab-logo svg {
+    width: 25px;
+    height: 18px;
+    fill: currentColor;
+    stroke: none;
+}
+
+#sulu-admin-bar path {
+    fill: inherit;
+    stroke: inherit;
 }
 
 #sulu-admin-bar .sab-section {
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 6px;
     min-width: 0;
 }
+
+#sulu-admin-bar .sab-left {
+    flex: 1 1 auto;
+    gap: 12px;
+}
+
+#sulu-admin-bar .sab-right {
+    flex: none;
+    padding-inline-end: 6px;
+}
+
+/* Links and buttons */
 
 #sulu-admin-bar .sab-item {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 0 12px;
-    color: #fff;
-    text-decoration: none;
+    gap: 7px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 4px;
+    color: var(--sab-text);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#sulu-admin-bar .sab-item:hover,
+#sulu-admin-bar .sab-item[aria-expanded="true"] {
+    background: var(--sab-hover);
+}
+
+#sulu-admin-bar .sab-item:focus-visible {
+    outline: 2px solid var(--sab-text);
+    outline-offset: -2px;
+}
+
+#sulu-admin-bar .sab-logo {
+    flex: none;
+    justify-content: center;
+    width: 48px;
+    height: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: var(--sab-accent);
+    color: var(--sab-on-accent);
+}
+
+#sulu-admin-bar .sab-logo:hover {
+    background: var(--sab-accent-hover);
+}
+
+#sulu-admin-bar .sab-edit {
+    background: var(--sab-accent);
+    color: var(--sab-on-accent);
+    font-weight: 600;
+}
+
+#sulu-admin-bar .sab-edit:hover {
+    background: var(--sab-accent-hover);
+}
+
+#sulu-admin-bar .sab-logo:focus-visible,
+#sulu-admin-bar .sab-edit:focus-visible {
+    outline-color: var(--sab-on-accent);
+}
+
+/* Current content */
+
+#sulu-admin-bar .sab-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--sab-muted);
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-#sulu-admin-bar a.sab-item:hover,
-#sulu-admin-bar a.sab-item:focus {
-    background: #1d1d1d;
-    color: #52b6ca;
-    outline: none;
+#sulu-admin-bar .sab-locale {
+    display: block;
+    flex: none;
+    padding: 1px 6px;
+    border: 1px solid var(--sab-border);
+    border-radius: 3px;
+    color: var(--sab-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
-#sulu-admin-bar .sab-logo svg {
-    display: block;
+/* User menu */
+
+#sulu-admin-bar .sab-account {
+    position: relative;
+    display: flex;
 }
 
 #sulu-admin-bar .sab-user {
-    color: #b4b9be;
+    padding: 0 8px 0 4px;
 }
 
-#sulu-admin-bar .sab-logout {
-    color: #ff8085;
+#sulu-admin-bar .sab-avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #4a5761;
+    color: var(--sab-text);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
-#sulu-admin-bar a.sab-logout:hover,
-#sulu-admin-bar a.sab-logout:focus {
-    color: #ff8085;
+#sulu-admin-bar .sab-name {
+    display: block;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-@media screen and (max-width: 600px) {
-    #sulu-admin-bar .sab-user {
-        display: none;
+#sulu-admin-bar .sab-user svg {
+    transition: transform 0.12s ease;
+}
+
+#sulu-admin-bar .sab-user[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+#sulu-admin-bar .sab-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline-end: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    max-width: calc(100vw - 16px);
+    padding: 6px;
+    border: 1px solid var(--sab-border);
+    border-radius: 6px;
+    background: var(--sab-surface);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+#sulu-admin-bar .sab-menu .sab-item {
+    height: 34px;
+    gap: 10px;
+}
+
+#sulu-admin-bar .sab-menu .sab-logout {
+    color: var(--sab-danger);
+}
+
+/* Hidden state: only a small tab stays in the corner. */
+
+#sulu-admin-bar .sab-toggle {
+    justify-content: center;
+    width: 28px;
+    padding: 0;
+    color: var(--sab-muted);
+}
+
+#sulu-admin-bar .sab-toggle:hover {
+    color: var(--sab-text);
+}
+
+.sulu-admin-bar-collapsed #sulu-admin-bar {
+    left: auto;
+    right: 16px;
+    height: 28px;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.sulu-admin-bar-collapsed[dir="rtl"] #sulu-admin-bar {
+    left: 16px;
+    right: auto;
+}
+
+.sulu-admin-bar-collapsed #sulu-admin-bar .sab-toggle {
+    width: 60px;
+    color: var(--sab-text);
+}
+
+.sulu-admin-bar-collapsed #sulu-admin-bar .sab-right {
+    padding: 0;
+}
+
+#sulu-admin-bar [hidden]:not(svg):not(path) {
+    display: none !important;
+}
+
+@media screen and (max-width: 720px) {
+    html.sulu-admin-bar-active {
+        --sulu-admin-bar-height: 48px;
+    }
+
+    #sulu-admin-bar {
+        gap: 8px;
+        height: 48px;
     }
 
     #sulu-admin-bar .sab-item {
-        padding: 0 8px;
+        height: 40px;
+    }
+
+    #sulu-admin-bar .sab-logo {
+        height: 100%;
+    }
+
+    #sulu-admin-bar .sab-menu .sab-item {
+        height: 44px;
+    }
+
+    #sulu-admin-bar .sab-name,
+    #sulu-admin-bar .sab-add .sab-label {
+        display: none;
+    }
+
+    #sulu-admin-bar .sab-add,
+    #sulu-admin-bar .sab-toggle {
+        justify-content: center;
+        width: 40px;
+        padding: 0;
+    }
+
+    .sulu-admin-bar-collapsed #sulu-admin-bar,
+    .sulu-admin-bar-collapsed #sulu-admin-bar .sab-toggle {
+        height: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sulu-admin-bar .sab-item,
+    #sulu-admin-bar .sab-user svg {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    #sulu-admin-bar {
+        border-bottom: 1px solid CanvasText;
+    }
+}
+
+@media print {
+    html.sulu-admin-bar-active {
+        margin-top: 0 !important;
+    }
+
+    #sulu-admin-bar {
+        display: none;
     }
 }

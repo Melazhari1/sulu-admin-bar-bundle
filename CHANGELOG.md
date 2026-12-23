@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- User menu with the name and initials of the user, a link to the Sulu admin
+  and the logout link. It works with the keyboard and closes with Escape.
+- The bar shows the title and the language of the current page.
+- The bar can be hidden behind a small tab. The choice is remembered in the
+  browser.
+- New labels `admin`, `hide` and `show` under `admin_bar.labels`.
+- `--sulu-admin-bar-height` CSS custom property, so themes can offset their
+  own fixed header.
+- The endpoint returns the resolved content `locale`.
+- Screenshots in the README.
+
+### Changed
+
+- Redesigned toolbar: icons, one highlighted Edit action, visible keyboard
+  focus, larger touch targets on phones and right-to-left support. The bar is
+  now 40px high (48px on small screens) instead of 32px.
+- The logout link moved into the user menu.
+
+### Fixed
+
+- The bar no longer flashes unstyled before its stylesheet is loaded.
+- Website styles for links, buttons and icons no longer leak into the bar.
+- The bar is no longer printed.
+- The CI workflow runs on the `master` branch.
+
+### Upgrading
+
+- Run `php bin/console assets:install public` after the update.
+- Custom CSS written for the old bar (`.sab-user`, `.sab-logout`) may need an
+  adjustment.
+
 ## [1.3.1] - 2026-07-12
 
 ### Fixed

@@ -221,6 +221,7 @@ class AdminBarController
 
         return $this->createResponse([
             'authenticated' => true,
+            'locale' => $locale,
             'user' => [
                 'name' => $fullName,
             ],
