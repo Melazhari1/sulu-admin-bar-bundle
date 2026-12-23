@@ -37,7 +37,7 @@ if (null === $loader) {
 
 // Make the bundle and test classes resolvable even when running against a
 // surrounding project's autoloader that does not know this package.
-if ($loader instanceof \Composer\Autoload\ClassLoader) {
+if ($loader instanceof Composer\Autoload\ClassLoader) {
     $loader->addPsr4('Elazhari\\SuluAdminBarBundle\\', \dirname(__DIR__) . '/src');
     $loader->addPsr4('Elazhari\\SuluAdminBarBundle\\Tests\\', __DIR__);
 }

@@ -261,7 +261,7 @@ function updateSecurityYaml(string $projectDir): string
         return $prefix;
     }
 
-    output(STATUS_WARN, "security config: could not find the admin access_control catch-all (\"- { path: ^/..., roles: ROLE_USER }\") in " . \implode(' or ', \array_map('basename', $files)) . " – add this rule above it manually:\n        - { path: ^<admin-prefix>/admin-bar$, roles: PUBLIC_ACCESS }");
+    output(STATUS_WARN, 'security config: could not find the admin access_control catch-all ("- { path: ^/..., roles: ROLE_USER }") in ' . \implode(' or ', \array_map('basename', $files)) . " – add this rule above it manually:\n        - { path: ^<admin-prefix>/admin-bar$, roles: PUBLIC_ACCESS }");
 
     return '/admin';
 }

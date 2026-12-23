@@ -33,7 +33,7 @@ vendor/bin/phpstan analyse
 
 ## Pull requests
 
-- Target the `main` branch.
+- Target the `master` branch.
 - Keep the PHP 7.2 / Symfony 4.4 / Sulu 2 baseline: no syntax or API
   newer than that in `src/` (guarded `method_exists` calls are fine).
 - Add a test for every behaviour change.
